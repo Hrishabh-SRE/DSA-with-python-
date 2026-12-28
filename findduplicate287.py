@@ -31,5 +31,20 @@ class Solution:
             seen[i]=1
 
 
+##### whenever the array's data is within [1,n] try using cyclci sort:
+class Solution:
+    def findDuplicate(self, nums: List[int]) -> int:
+        n=len(nums)
+        i=0
+        while i<n:
+            currvalue=nums[i]
+            if currvalue == i+1:
+                i+=1
+            elif currvalue== nums[currvalue-1]:
+                return currvalue
+            else: nums[i], nums[currvalue-1]=nums[currvalue-1],nums[i]
+        return 0
+
+
 
 
